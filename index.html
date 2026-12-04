@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alif Baa Speak</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Noto+Naskh+Arabic:wght@500;700&family=Pixelify+Sans:wght@500;700&display=swap">
+<style>
+/* Layout: one phone-width column; a grass-block banner with gem counts, a settings plank, one big practice card, then today's report to copy */
+:root{
+  --sky:#CBE7F6; --surface:#FFFDF6; --ink:#1C251D; --muted:#4B584D; --edge:#2B302C; --line:#C6CDC3;
+  --grass:#62A535; --dirt:#8A5A2E; --sand:#EADBA5; --plank:#ECD6A9; --on-dirt:#FFF8EA;
+  --teal:#13788C; --gem:#20B5AD; --gem-soft:#D5F3F0; --gold:#F2C12E; --on-gold:#2A2104;
+  --accent:#2E7D32; --on-accent:#FFFFFF; --good:#2E8A35; --good-soft:#DDF1DB; --bad:#C0392B; --dot:#D9442F;
+  --hl:rgba(255,255,255,.55); --sh:rgba(0,0,0,.2); --grain:rgba(0,0,0,.06);
+  --tex:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' shape-rendering='crispEdges'%3E%3Cpath fill='%23000' fill-opacity='.13' d='M0 0h3v3H0zM9 6h3v3H9zM18 3h3v3h-3zM3 15h3v3H3zM15 18h3v3h-3zM21 12h3v3h-3zM12 12h3v3h-3z'/%3E%3Cpath fill='%23fff' fill-opacity='.14' d='M6 9h3v3H6zM12 21h3v3h-3zM18 9h3v3h-3zM3 3h3v3H3z'/%3E%3C/svg%3E");
+  --f-px:"Pixelify Sans","Trebuchet MS",system-ui,sans-serif;
+  --f-body:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-ar:"Noto Naskh Arabic","Geeza Pro","Traditional Arabic",serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --sky:#0F151C; --surface:#1C2427; --ink:#ECF2EA; --muted:#A1AEA4; --edge:#050708; --line:#34413C;
+    --grass:#4E8F2B; --dirt:#5A3B1F; --sand:#4A4330; --plank:#3A3024;
+    --teal:#4FD0E0; --gem:#4FE0D7; --gem-soft:#123634; --gold:#F5C842; --on-gold:#221A02;
+    --accent:#5CC26A; --on-accent:#0B140C; --good:#62C96A; --good-soft:#163019; --bad:#F07A62; --dot:#F2694F;
+    --hl:rgba(255,255,255,.09); --sh:rgba(0,0,0,.5); --grain:rgba(0,0,0,.25);
+    color-scheme:dark;
+  }
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--sky);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55;
+  padding:16px max(16px,env(safe-area-inset-right)) 48px max(16px,env(safe-area-inset-left))}
+.wrap{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+h1,h2{font-family:var(--f-px);font-weight:700;line-height:1.15;margin:0;font-variant-ligatures:none}
+h1{font-size:clamp(2rem,9vw,2.7rem);text-shadow:3px 3px 0 rgba(0,0,0,.35)}
+h2{font-size:1.25rem}
+p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn,.seg button{border:3px solid var(--edge);border-radius:0;box-shadow:inset 3px 3px 0 var(--hl),inset -3px -3px 0 var(--sh);font-family:var(--f-px);font-weight:700;font-variant-ligatures:none}
+.btn:active,.seg button:active{box-shadow:inset 3px 3px 0 var(--sh),inset -3px -3px 0 var(--hl);transform:translateY(1px)}
+.btn{padding:9px 16px;background:var(--accent);color:var(--on-accent);font-size:1.05rem;display:inline-flex;align-items:center;gap:8px;line-height:1.2}
+.btn.ghost{background:var(--surface);color:var(--ink)}
+.btn.big{font-size:1.3rem;padding:13px 24px}
+.btn svg{width:20px;height:20px;flex:none}
+.btn.listening{background:var(--dot);color:var(--on-accent);animation:pulse 1s steps(2) infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 5px var(--gold)}}
+
+.banner{position:relative;border:3px solid var(--edge);color:var(--on-dirt);background:linear-gradient(var(--grass) 0 0) top/100% 22px no-repeat,var(--tex),var(--dirt);padding:38px 16px 14px;display:flex;flex-direction:column;gap:4px;overflow:hidden}
+.banner::before{content:"";position:absolute;left:0;right:0;top:22px;height:8px;background:linear-gradient(90deg,var(--grass) 50%,transparent 0) 0 0/24px 8px repeat-x}
+.eyebrow{font-family:var(--f-px);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.85rem}
+.tagline{font-family:var(--f-px);font-size:1.1rem}
+.hud{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.chip{display:inline-flex;align-items:center;gap:7px;background:rgba(0,0,0,.35);border:2px solid rgba(0,0,0,.45);padding:3px 10px;font-family:var(--f-px);font-size:1rem}
+.chip b{font-size:1.15rem;font-variant-numeric:tabular-nums}
+.chip svg{width:20px;height:20px}
+.chip.bump{animation:bump .35s steps(3)}
+@keyframes bump{50%{transform:scale(1.15)}}
+
+.panel{background:repeating-linear-gradient(180deg,transparent 0 22px,var(--grain) 22px 25px),var(--tex),var(--plank);border:3px solid var(--edge);box-shadow:inset 3px 3px 0 var(--hl),inset -3px -3px 0 var(--sh);padding:12px 14px;display:flex;flex-direction:column;gap:10px}
+.setrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-family:var(--f-px);font-weight:700;font-size:1.05rem}
+select{font:inherit;font-family:var(--f-px);font-size:1.05rem;padding:6px 10px;border:3px solid var(--edge);border-radius:0;background:var(--surface);color:var(--ink)}
+.seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.seg button{background:var(--surface);padding:7px 4px;font-size:.95rem}
+.seg button[aria-pressed="true"]{background:var(--gold);color:var(--on-gold)}
+.tip{font-size:.92rem;color:var(--muted)}
+.note{font-size:.92rem;background:var(--surface);border:3px solid var(--edge);padding:9px 12px}
+
+.card{background:var(--surface);border:3px solid var(--edge);padding:14px 16px 18px;display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center}
+.card-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;align-self:stretch;flex-wrap:wrap}
+.count{font-family:var(--f-px);color:var(--muted);font-variant-numeric:tabular-nums}
+.item{display:flex;align-items:center;justify-content:center;gap:14px;min-height:150px;flex-wrap:wrap}
+.pic{font-size:3.4rem;line-height:1}
+.bigar{font-family:var(--f-ar);font-weight:700;line-height:1.6;direction:rtl}
+.bigar.k-letter,.bigar.k-number{font-size:clamp(5rem,26vw,7rem);line-height:1.35}
+.bigar.k-word{font-size:clamp(2.4rem,11vw,3.6rem)}
+.sub{font-family:var(--f-ar);font-size:1.8rem;font-weight:700;direction:rtl;line-height:1.5}
+.tr{color:var(--muted)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.msg{font-weight:700;min-height:1.6em;font-size:1.05rem}
+.msg.ok{color:var(--good)}
+.heard{font-size:.92rem;color:var(--muted);min-height:1.4em}
+.heard span{font-family:var(--f-ar);font-size:1.2rem;color:var(--ink)}
+
+.report{background:var(--surface);border:3px solid var(--edge);padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.report .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#repText{white-space:pre-line;color:var(--muted);font-size:.95rem}
+.foot{font-size:.85rem;color:var(--muted)}
+@media (prefers-reduced-motion: reduce){.btn.listening,.chip.bump{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="banner">
+  <p class="eyebrow">Speaking practice</p>
+  <h1>Alif Baa Speak</h1>
+  <p class="tagline">Hear it. Say it. Win a gem.</p>
+  <div class="hud">
+    <span class="chip" id="gemChip"><svg viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true"><path fill="var(--edge)" d="M3 0h4v1h1v1h1v1h1v2h-1v1h-1v1h-1v1h-1v1h-2v-1h-1v-1h-1v-1h-1v-1h-1v-2h1v-1h1v-1h1z"/><path fill="var(--gem)" d="M3 1h4v1h1v1h1v2h-1v1h-1v1h-1v1h-2v-1h-1v-1h-1v-1h-1v-2h1v-1h1z"/><path fill="#fff" fill-opacity=".7" d="M3 2h2v1h-1v1h-1z"/></svg><b id="gems">0</b> gems</span>
+    <span class="chip"><b id="todayRight">0</b> said right today</span>
+  </div>
+</header>
+
+<section class="panel" aria-label="Settings">
+  <div class="setrow"><label for="upto">He has finished up to</label><select id="upto"></select></div>
+  <div class="seg" role="group" aria-label="What to practise">
+    <button type="button" data-mode="mix" aria-pressed="false">All</button>
+    <button type="button" data-mode="letter" aria-pressed="false">Letters</button>
+    <button type="button" data-mode="word" aria-pressed="false">Words</button>
+    <button type="button" data-mode="number" aria-pressed="false">Numbers</button>
+  </div>
+  <p class="tip" id="poolNote"></p>
+</section>
+
+<p class="note" id="micNote" hidden></p>
+
+<section class="card" aria-labelledby="kind">
+  <div class="card-top"><h2 id="kind">Say this letter</h2><span class="count" id="count"></span></div>
+  <div class="item"><span class="pic" id="pic" aria-hidden="true"></span><span class="bigar" id="big" lang="ar"></span></div>
+  <p class="sub" id="sub" lang="ar"></p>
+  <p class="tr" id="tr"></p>
+  <div class="actions">
+    <button class="btn ghost" id="hear" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2"/></svg>Hear it</button>
+    <button class="btn big" id="mic" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M6 11a6 6 0 0 0 12 0M12 17v4M8 21h8" fill="none" stroke="currentColor" stroke-width="2"/></svg><span id="micLabel">Say it</span></button>
+    <button class="btn" id="yes" type="button" hidden>He said it right</button>
+    <button class="btn ghost" id="no" type="button" hidden>Not yet</button>
+    <button class="btn ghost" id="next" type="button">Next</button>
+  </div>
+  <p class="msg" id="msg" aria-live="polite"></p>
+  <p class="heard" id="heard"></p>
+</section>
+
+<section class="report" aria-labelledby="reph">
+  <h2 id="reph">Today's report</h2>
+  <p id="repText"></p>
+  <div class="row"><button class="btn" id="copy" type="button">Copy report</button><span class="tip" id="copyNote"></span></div>
+</section>
+
+<p class="foot">Choose the last lesson day he has finished, then practise. Tap Hear it, then tap Say it and say it back in Arabic. The page listens with Chrome's own speech recognition, so it needs the internet but no sign-in. Gems and today's report are kept on this device only.</p>
+</div>
+
+<script>
+(function(){
+  var ITEMS=[{"kind":"letter","day":1,"ar":"ا","name":"أَلِف","say":"أَلِف","tr":"Alif","pic":""},{"kind":"word","day":1,"ar":"أَسَد","say":"أَسَد","tr":"a-sad · lion","pic":"🦁"},{"kind":"letter","day":1,"ar":"ب","name":"بَاء","say":"بَاء","tr":"Baa","pic":""},{"kind":"word","day":1,"ar":"بَاب","say":"بَاب","tr":"baab · door","pic":"🚪"},{"kind":"letter","day":1,"ar":"ت","name":"تَاء","say":"تَاء","tr":"Taa","pic":""},{"kind":"word","day":1,"ar":"تُفَّاحَة","say":"تُفَّاحَة","tr":"tuf-faa-ha · apple","pic":"🍎"},{"kind":"number","day":1,"ar":"١","name":"وَاحِد","say":"وَاحِد","tr":"1 · waa-hid","pic":""},{"kind":"number","day":1,"ar":"٢","name":"اِثْنَان","say":"اِثْنَان","tr":"2 · ith-naan","pic":""},{"kind":"number","day":1,"ar":"٣","name":"ثَلَاثَة","say":"ثَلَاثَة","tr":"3 · tha-laa-tha","pic":""},{"kind":"number","day":1,"ar":"٤","name":"أَرْبَعَة","say":"أَرْبَعَة","tr":"4 · ar-ba-'a","pic":""},{"kind":"number","day":1,"ar":"٥","name":"خَمْسَة","say":"خَمْسَة","tr":"5 · kham-sa","pic":""},{"kind":"letter","day":2,"ar":"ث","name":"ثَاء","say":"ثَاء","tr":"Thaa","pic":""},{"kind":"word","day":2,"ar":"ثَعْلَب","say":"ثَعْلَب","tr":"tha'-lab · fox","pic":"🦊"},{"kind":"letter","day":2,"ar":"ج","name":"جِيم","say":"جِيم","tr":"Jiim","pic":""},{"kind":"word","day":2,"ar":"جَمَل","say":"جَمَل","tr":"ja-mal · camel","pic":"🐪"},{"kind":"letter","day":2,"ar":"ح","name":"حَاء","say":"حَاء","tr":"Haa","pic":""},{"kind":"word","day":2,"ar":"حِصَان","say":"حِصَان","tr":"hi-saan · horse","pic":"🐴"},{"kind":"number","day":2,"ar":"٦","name":"سِتَّة","say":"سِتَّة","tr":"6 · sit-ta","pic":""},{"kind":"number","day":2,"ar":"٧","name":"سَبْعَة","say":"سَبْعَة","tr":"7 · sab-'a","pic":""},{"kind":"number","day":2,"ar":"٨","name":"ثَمَانِيَة","say":"ثَمَانِيَة","tr":"8 · tha-maa-ni-ya","pic":""},{"kind":"number","day":2,"ar":"٩","name":"تِسْعَة","say":"تِسْعَة","tr":"9 · tis-'a","pic":""},{"kind":"number","day":2,"ar":"١٠","name":"عَشَرَة","say":"عَشَرَة","tr":"10 · 'a-sha-ra","pic":""},{"kind":"letter","day":3,"ar":"خ","name":"خَاء","say":"خَاء","tr":"Khaa","pic":""},{"kind":"word","day":3,"ar":"خَرُوف","say":"خَرُوف","tr":"kha-ruuf · sheep","pic":"🐑"},{"kind":"letter","day":3,"ar":"د","name":"دَال","say":"دَال","tr":"Daal","pic":""},{"kind":"word","day":3,"ar":"دُبّ","say":"دُبّ","tr":"dubb · bear","pic":"🐻"},{"kind":"word","day":3,"ar":"دَجَاج","say":"دَجَاج","tr":"da-jaaj · chicken","pic":"🐔"},{"kind":"letter","day":3,"ar":"ذ","name":"ذَال","say":"ذَال","tr":"Dhaal","pic":""},{"kind":"word","day":3,"ar":"ذُرَة","say":"ذُرَة","tr":"dhu-ra · corn","pic":"🌽"},{"kind":"letter","day":4,"ar":"ر","name":"رَاء","say":"رَاء","tr":"Raa","pic":""},{"kind":"word","day":4,"ar":"رُزّ","say":"رُزّ","tr":"ruzz · rice","pic":"🍚"},{"kind":"letter","day":4,"ar":"ز","name":"زَاي","say":"زَاي","tr":"Zaay","pic":""},{"kind":"word","day":4,"ar":"زَرَافَة","say":"زَرَافَة","tr":"za-raa-fa · giraffe","pic":"🦒"},{"kind":"word","day":4,"ar":"خُبْز","say":"خُبْز","tr":"khubz · bread","pic":"🍞"},{"kind":"letter","day":4,"ar":"س","name":"سِين","say":"سِين","tr":"Siin","pic":""},{"kind":"word","day":4,"ar":"سَمَكَة","say":"سَمَكَة","tr":"sa-ma-ka · fish","pic":"🐟"},{"kind":"letter","day":5,"ar":"ش","name":"شِين","say":"شِين","tr":"Shiin","pic":""},{"kind":"word","day":5,"ar":"شَمْس","say":"شَمْس","tr":"shams · sun","pic":"☀️"},{"kind":"letter","day":5,"ar":"ص","name":"صَاد","say":"صَاد","tr":"Saad","pic":""},{"kind":"word","day":5,"ar":"صَقْر","say":"صَقْر","tr":"saqr · falcon","pic":"🦅"},{"kind":"letter","day":5,"ar":"ض","name":"ضَاد","say":"ضَاد","tr":"Daad","pic":""},{"kind":"word","day":5,"ar":"ضِفْدَع","say":"ضِفْدَع","tr":"dif-da' · frog","pic":"🐸"},{"kind":"word","day":5,"ar":"ضَبّ","say":"ضَبّ","tr":"dabb · desert lizard","pic":"🦎"},{"kind":"number","day":5,"ar":"٠","name":"صِفْر","say":"صِفْر","tr":"0 · sifr · a dot","pic":""},{"kind":"letter","day":7,"ar":"ط","name":"طَاء","say":"طَاء","tr":"Taa, the heavy one","pic":""},{"kind":"word","day":7,"ar":"طَائِرَة","say":"طَائِرَة","tr":"taa-i-ra · airplane","pic":"✈️"},{"kind":"letter","day":7,"ar":"ظ","name":"ظَاء","say":"ظَاء","tr":"Dhaa, the heavy one","pic":""},{"kind":"word","day":7,"ar":"ظَبْي","say":"ظَبْي","tr":"dha-by · gazelle","pic":"🦌"},{"kind":"letter","day":7,"ar":"ع","name":"عَيْن","say":"عَيْن","tr":"Ayn","pic":""},{"kind":"word","day":7,"ar":"عَيْن","say":"عَيْن","tr":"ayn · eye","pic":"👁️"},{"kind":"word","day":7,"ar":"عُشّ","say":"عُشّ","tr":"ushsh · nest","pic":"🪺"},{"kind":"letter","day":8,"ar":"غ","name":"غَيْن","say":"غَيْن","tr":"Ghayn","pic":""},{"kind":"word","day":8,"ar":"غَيْمَة","say":"غَيْمَة","tr":"ghay-ma · cloud","pic":"☁️"},{"kind":"letter","day":8,"ar":"ف","name":"فَاء","say":"فَاء","tr":"Faa","pic":""},{"kind":"word","day":8,"ar":"فِيل","say":"فِيل","tr":"fiil · elephant","pic":"🐘"},{"kind":"letter","day":8,"ar":"ق","name":"قَاف","say":"قَاف","tr":"Qaaf","pic":""},{"kind":"word","day":8,"ar":"قَمَر","say":"قَمَر","tr":"qa-mar · moon","pic":"🌙"},{"kind":"word","day":8,"ar":"قِطّ","say":"قِطّ","tr":"qitt · cat","pic":"🐱"},{"kind":"letter","day":9,"ar":"ك","name":"كَاف","say":"كَاف","tr":"Kaaf","pic":""},{"kind":"word","day":9,"ar":"كَلْب","say":"كَلْب","tr":"kalb · dog","pic":"🐕"},{"kind":"word","day":9,"ar":"كِتَاب","say":"كِتَاب","tr":"ki-taab · book","pic":"📖"},{"kind":"letter","day":9,"ar":"ل","name":"لَام","say":"لَام","tr":"Laam","pic":""},{"kind":"word","day":9,"ar":"لَيْمُون","say":"لَيْمُون","tr":"lay-muun · lemon","pic":"🍋"},{"kind":"letter","day":9,"ar":"م","name":"مِيم","say":"مِيم","tr":"Miim","pic":""},{"kind":"word","day":9,"ar":"مَوْز","say":"مَوْز","tr":"mawz · banana","pic":"🍌"},{"kind":"word","day":9,"ar":"قَلَم","say":"قَلَم","tr":"qa-lam · pen","pic":"✏️"},{"kind":"letter","day":10,"ar":"ن","name":"نُون","say":"نُون","tr":"Nuun","pic":""},{"kind":"word","day":10,"ar":"نَحْلَة","say":"نَحْلَة","tr":"nah-la · bee","pic":"🐝"},{"kind":"letter","day":10,"ar":"ه","name":"هَاء","say":"هَاء","tr":"Haa, the soft one","pic":""},{"kind":"word","day":10,"ar":"هَدِيَّة","say":"هَدِيَّة","tr":"ha-diy-ya · gift","pic":"🎁"},{"kind":"letter","day":10,"ar":"و","name":"وَاو","say":"وَاو","tr":"Waaw","pic":""},{"kind":"word","day":10,"ar":"وَرْدَة","say":"وَرْدَة","tr":"war-da · rose","pic":"🌹"},{"kind":"word","day":10,"ar":"وَلَد","say":"وَلَد","tr":"wa-lad · boy","pic":"👦"},{"kind":"letter","day":10,"ar":"ي","name":"يَاء","say":"يَاء","tr":"Yaa","pic":""},{"kind":"word","day":10,"ar":"يَد","say":"يَد","tr":"yad · hand","pic":"✋"},{"kind":"word","day":11,"ar":"ا","say":"أَلِف","tr":"","pic":""},{"kind":"word","day":11,"ar":"ب","say":"بَاء","tr":"","pic":""},{"kind":"word","day":11,"ar":"ت","say":"تَاء","tr":"","pic":""},{"kind":"word","day":11,"ar":"ث","say":"ثَاء","tr":"","pic":""},{"kind":"word","day":11,"ar":"ج","say":"جِيم","tr":"","pic":""},{"kind":"word","day":11,"ar":"ح","say":"حَاء","tr":"","pic":""},{"kind":"word","day":11,"ar":"خ","say":"خَاء","tr":"","pic":""},{"kind":"word","day":11,"ar":"د","say":"دَال","tr":"","pic":""},{"kind":"word","day":11,"ar":"ذ","say":"ذَال","tr":"","pic":""},{"kind":"word","day":11,"ar":"ر","say":"رَاء","tr":"","pic":""},{"kind":"word","day":11,"ar":"ز","say":"زَاي","tr":"","pic":""},{"kind":"word","day":11,"ar":"س","say":"سِين","tr":"","pic":""},{"kind":"word","day":11,"ar":"ش","say":"شِين","tr":"","pic":""},{"kind":"word","day":11,"ar":"ص","say":"صَاد","tr":"","pic":""},{"kind":"word","day":11,"ar":"ض","say":"ضَاد","tr":"","pic":""},{"kind":"word","day":11,"ar":"ط","say":"طَاء","tr":"","pic":""},{"kind":"word","day":11,"ar":"ظ","say":"ظَاء","tr":"","pic":""},{"kind":"word","day":11,"ar":"ع","say":"عَيْن","tr":"","pic":""},{"kind":"word","day":11,"ar":"غ","say":"غَيْن","tr":"","pic":""},{"kind":"word","day":11,"ar":"ف","say":"فَاء","tr":"","pic":""},{"kind":"word","day":11,"ar":"ق","say":"قَاف","tr":"","pic":""},{"kind":"word","day":11,"ar":"ك","say":"كَاف","tr":"","pic":""},{"kind":"word","day":11,"ar":"ل","say":"لَام","tr":"","pic":""},{"kind":"word","day":11,"ar":"م","say":"مِيم","tr":"","pic":""},{"kind":"word","day":11,"ar":"ن","say":"نُون","tr":"","pic":""},{"kind":"word","day":11,"ar":"ه","say":"هَاء","tr":"","pic":""},{"kind":"word","day":11,"ar":"و","say":"وَاو","tr":"","pic":""},{"kind":"word","day":11,"ar":"ي","say":"يَاء","tr":"","pic":""},{"kind":"word","day":11,"ar":"١١","say":"أَحَدَ عَشَرَ","tr":"11","pic":""},{"kind":"word","day":11,"ar":"١٢","say":"اِثْنَا عَشَرَ","tr":"12","pic":""},{"kind":"word","day":11,"ar":"١٣","say":"ثَلَاثَةَ عَشَرَ","tr":"13","pic":""},{"kind":"word","day":11,"ar":"١٤","say":"أَرْبَعَةَ عَشَرَ","tr":"14","pic":""},{"kind":"word","day":11,"ar":"١٥","say":"خَمْسَةَ عَشَرَ","tr":"15","pic":""},{"kind":"word","day":11,"ar":"١٦","say":"سِتَّةَ عَشَرَ","tr":"16","pic":""},{"kind":"word","day":11,"ar":"١٧","say":"سَبْعَةَ عَشَرَ","tr":"17","pic":""},{"kind":"word","day":11,"ar":"١٨","say":"ثَمَانِيَةَ عَشَرَ","tr":"18","pic":""},{"kind":"word","day":11,"ar":"١٩","say":"تِسْعَةَ عَشَرَ","tr":"19","pic":""},{"kind":"word","day":11,"ar":"٢٠","say":"عِشْرُونَ","tr":"20","pic":""},{"kind":"word","day":14,"ar":"بَا","say":"بَا","tr":"Baa","pic":""},{"kind":"word","day":14,"ar":"نَار","say":"نَار","tr":"naar · fire","pic":"🔥"},{"kind":"word","day":14,"ar":"بِي","say":"بِي","tr":"Bii","pic":""},{"kind":"word","day":14,"ar":"دِيك","say":"دِيك","tr":"diik · rooster","pic":"🐓"},{"kind":"word","day":14,"ar":"بُو","say":"بُو","tr":"Buu","pic":""},{"kind":"word","day":14,"ar":"تُوت","say":"تُوت","tr":"tuut · berries","pic":"🫐"},{"kind":"number","day":14,"ar":"٢٠","name":"عِشْرُون","say":"عِشْرُون","tr":"20 · 'ish-ruun","pic":""},{"kind":"number","day":14,"ar":"٣٠","name":"ثَلَاثُون","say":"ثَلَاثُون","tr":"30 · tha-laa-thuun","pic":""},{"kind":"number","day":14,"ar":"٤٠","name":"أَرْبَعُون","say":"أَرْبَعُون","tr":"40 · ar-ba-'uun","pic":""},{"kind":"number","day":14,"ar":"٥٠","name":"خَمْسُون","say":"خَمْسُون","tr":"50 · kham-suun","pic":""},{"kind":"word","day":15,"ar":"بَطَّة","say":"بَطَّة","tr":"bat-ta · duck","pic":"🦆"},{"kind":"word","day":16,"ar":"جُبْن","say":"جُبْن","tr":"jub-n · cheese","pic":"🧀"},{"kind":"word","day":16,"ar":"عِنَب","say":"عِنَب","tr":"'i-nab · grapes","pic":"🍇"},{"kind":"number","day":16,"ar":"٦٠","name":"سِتُّون","say":"سِتُّون","tr":"60 · sit-tuun","pic":""},{"kind":"number","day":16,"ar":"٧٠","name":"سَبْعُون","say":"سَبْعُون","tr":"70 · sab-'uun","pic":""},{"kind":"number","day":16,"ar":"٨٠","name":"ثَمَانُون","say":"ثَمَانُون","tr":"80 · tha-maa-nuun","pic":""},{"kind":"number","day":16,"ar":"٩٠","name":"تِسْعُون","say":"تِسْعُون","tr":"90 · tis-'uun","pic":""},{"kind":"number","day":16,"ar":"١٠٠","name":"مِئَة","say":"مِئَة","tr":"100 · mi-'a","pic":""},{"kind":"word","day":17,"ar":"بَيْت","say":"بَيْت","tr":"House","pic":"🏠"},{"kind":"word","day":17,"ar":"بَيْتِي","say":"بَيْتِي","tr":"bay-tii · my house","pic":"🏡"},{"kind":"word","day":17,"ar":"نَافِذَة","say":"نَافِذَة","tr":"Window","pic":"🪟"},{"kind":"word","day":17,"ar":"سَرِير","say":"سَرِير","tr":"Bed","pic":"🛏️"},{"kind":"word","day":17,"ar":"كُرْسِيّ","say":"كُرْسِيّ","tr":"Chair","pic":"🪑"},{"kind":"word","day":19,"ar":"الْقَمَر","say":"الْقَمَر","tr":"al-qa-mar · the moon","pic":"🌙"},{"kind":"word","day":19,"ar":"الْبَاب","say":"الْبَاب","tr":"al-baab · the door","pic":"🚪"},{"kind":"word","day":19,"ar":"الشَّمْس","say":"الشَّمْس","tr":"ash-shams · the sun","pic":"☀️"},{"kind":"word","day":19,"ar":"شَجَرَة","say":"شَجَرَة","tr":"sha-ja-ra · tree","pic":"🌳"},{"kind":"word","day":19,"ar":"الْأَحَد","say":"الْأَحَد","tr":"Sunday","pic":""},{"kind":"word","day":19,"ar":"الْاِثْنَيْن","say":"الْاِثْنَيْن","tr":"Monday","pic":""},{"kind":"word","day":19,"ar":"الثُّلَاثَاء","say":"الثُّلَاثَاء","tr":"Tuesday","pic":""},{"kind":"word","day":19,"ar":"الْأَرْبِعَاء","say":"الْأَرْبِعَاء","tr":"Wednesday","pic":""},{"kind":"word","day":19,"ar":"الْخَمِيس","say":"الْخَمِيس","tr":"Thursday","pic":""},{"kind":"word","day":19,"ar":"الْجُمُعَة","say":"الْجُمُعَة","tr":"Friday","pic":""},{"kind":"word","day":19,"ar":"السَّبْت","say":"السَّبْت","tr":"Saturday","pic":""},{"kind":"word","day":20,"ar":"أَنَا","say":"أَنَا","tr":"I","pic":"🙋"},{"kind":"word","day":20,"ar":"أَنَا وَلَد","say":"أَنَا وَلَد","tr":"a-na wa-lad · I am a boy","pic":""},{"kind":"word","day":20,"ar":"اِسْمِي","say":"اِسْمِي","tr":"My name","pic":"🏷️"},{"kind":"word","day":20,"ar":"مَدْرَسَتِي","say":"مَدْرَسَتِي","tr":"mad-ra-sa-tii · my school","pic":"🏫"},{"kind":"word","day":20,"ar":"أَحْمَر","say":"أَحْمَر","tr":"Red","pic":"🟥"},{"kind":"word","day":20,"ar":"أَزْرَق","say":"أَزْرَق","tr":"Blue","pic":"🟦"},{"kind":"word","day":20,"ar":"أَخْضَر","say":"أَخْضَر","tr":"Green","pic":"🟩"},{"kind":"word","day":20,"ar":"أَصْفَر","say":"أَصْفَر","tr":"Yellow","pic":"🟨"},{"kind":"word","day":20,"ar":"أَسْوَد","say":"أَسْوَد","tr":"Black","pic":"⬛"},{"kind":"word","day":20,"ar":"أَبْيَض","say":"أَبْيَض","tr":"White","pic":"⬜"},{"kind":"word","day":21,"ar":"عَيْنِي","say":"عَيْنِي","tr":"'ay-nii · my eye","pic":""},{"kind":"word","day":21,"ar":"أُذُن","say":"أُذُن","tr":"u-dhun · ear","pic":"👂"},{"kind":"word","day":21,"ar":"أَنْف","say":"أَنْف","tr":"Nose","pic":"👃"},{"kind":"word","day":21,"ar":"فَم","say":"فَم","tr":"fam · mouth","pic":"👄"},{"kind":"word","day":21,"ar":"لِسَان","say":"لِسَان","tr":"li-saan · tongue","pic":"👅"},{"kind":"word","day":21,"ar":"يَدِي","say":"يَدِي","tr":"ya-dii · my hand","pic":""},{"kind":"word","day":22,"ar":"أَرَى","say":"أَرَى","tr":"I see","pic":"👁️"},{"kind":"word","day":22,"ar":"أَرَى بِعَيْنِي","say":"أَرَى بِعَيْنِي","tr":"a-raa bi-'ay-nii · I see with my eye","pic":""},{"kind":"word","day":22,"ar":"أَسْمَعُ","say":"أَسْمَعُ","tr":"I hear","pic":"👂"},{"kind":"word","day":22,"ar":"أَسْمَعُ بِأُذُنِي","say":"أَسْمَعُ بِأُذُنِي","tr":"as-ma-'u bi-u-dhu-nii · I hear with my ear","pic":""},{"kind":"word","day":22,"ar":"أَشُمُّ","say":"أَشُمُّ","tr":"I smell","pic":"👃"},{"kind":"word","day":22,"ar":"أَشُمُّ بِأَنْفِي","say":"أَشُمُّ بِأَنْفِي","tr":"a-shum-mu bi-an-fii · I smell with my nose","pic":""},{"kind":"word","day":22,"ar":"أَتَذَوَّقُ","say":"أَتَذَوَّقُ","tr":"I taste","pic":"👅"},{"kind":"word","day":22,"ar":"أَتَذَوَّقُ بِلِسَانِي","say":"أَتَذَوَّقُ بِلِسَانِي","tr":"a-ta-dhaw-wa-qu bi-li-saa-nii · I taste with my tongue","pic":""},{"kind":"word","day":22,"ar":"أَلْمِسُ","say":"أَلْمِسُ","tr":"I touch","pic":"✋"},{"kind":"word","day":22,"ar":"أَلْمِسُ بِيَدِي","say":"أَلْمِسُ بِيَدِي","tr":"al-mi-su bi-ya-dii · I touch with my hand","pic":""},{"kind":"word","day":23,"ar":"غُرْفَة","say":"غُرْفَة","tr":"Room","pic":"🛏️"},{"kind":"word","day":23,"ar":"مَطْبَخ","say":"مَطْبَخ","tr":"mat-bakh · kitchen","pic":"🍳"},{"kind":"word","day":23,"ar":"حَمَّام","say":"حَمَّام","tr":"ham-maam · bathroom","pic":"🛁"},{"kind":"word","day":23,"ar":"حَدِيقَة","say":"حَدِيقَة","tr":"ha-dii-qa · garden","pic":"🌳"},{"kind":"word","day":23,"ar":"كَبِير","say":"كَبِير","tr":"Big","pic":"🐘"},{"kind":"word","day":23,"ar":"صَغِير","say":"صَغِير","tr":"sa-ghiir · small","pic":"🐭"},{"kind":"word","day":23,"ar":"فِي","say":"فِي","tr":"In","pic":"📍"},{"kind":"word","day":23,"ar":"فِي بَيْتِي مَطْبَخ","say":"فِي بَيْتِي مَطْبَخ","tr":"fii bay-tii mat-bakh · in my house there is a kitchen","pic":""},{"kind":"word","day":25,"ar":"هَذَا","say":"هَذَا","tr":"This","pic":"👉"},{"kind":"word","day":25,"ar":"هَذَا قَلَم","say":"هَذَا قَلَم","tr":"haa-dhaa qa-lam · this is a pen","pic":"✏️"},{"kind":"word","day":25,"ar":"هَذَا بَاب","say":"هَذَا بَاب","tr":"haa-dhaa baab · this is a door","pic":"🚪"},{"kind":"word","day":25,"ar":"هَذِهِ","say":"هَذِهِ","tr":"This, for round taa words","pic":"👈"},{"kind":"word","day":25,"ar":"هَذِهِ سَمَكَة","say":"هَذِهِ سَمَكَة","tr":"haa-dhi-hi sa-ma-ka · this is a fish","pic":"🐟"},{"kind":"word","day":25,"ar":"هَذِهِ شَجَرَة","say":"هَذِهِ شَجَرَة","tr":"haa-dhi-hi sha-ja-ra · this is a tree","pic":"🌳"},{"kind":"word","day":25,"ar":"مَا هَذَا؟","say":"مَا هَذَا؟","tr":"What is this?","pic":"❓"},{"kind":"word","day":25,"ar":"هَذَا كُرْسِيّ","say":"هَذَا كُرْسِيّ","tr":"haa-dhaa kur-siyy · this is a chair","pic":"🪑"},{"kind":"word","day":26,"ar":"أَب","say":"أَب","tr":"Father","pic":"👨"},{"kind":"word","day":26,"ar":"أُمّ","say":"أُمّ","tr":"umm · mother","pic":"👩"},{"kind":"word","day":26,"ar":"جَدّ","say":"جَدّ","tr":"jadd · grandfather","pic":"👴"},{"kind":"word","day":26,"ar":"جَدَّة","say":"جَدَّة","tr":"jad-da · grandmother","pic":"👵"},{"kind":"word","day":26,"ar":"أَخ","say":"أَخ","tr":"Brother","pic":"👦"},{"kind":"word","day":26,"ar":"أُخْت","say":"أُخْت","tr":"ukht · sister","pic":"👧"},{"kind":"word","day":26,"ar":"لَدَيَّ","say":"لَدَيَّ","tr":"I have","pic":"🤲"},{"kind":"word","day":26,"ar":"لَدَيَّ أَخ","say":"لَدَيَّ أَخ","tr":"la-day-ya akh · I have a brother","pic":""},{"kind":"word","day":26,"ar":"لَدَيَّ قِطّ","say":"لَدَيَّ قِطّ","tr":"la-day-ya qitt · I have a cat","pic":""},{"kind":"word","day":27,"ar":"أُحِبُّ","say":"أُحِبُّ","tr":"I like","pic":"❤️"},{"kind":"word","day":27,"ar":"أُحِبُّ الْمَوْز","say":"أُحِبُّ الْمَوْز","tr":"u-hib-bu al-mawz · I like bananas","pic":"🍌"},{"kind":"word","day":27,"ar":"حَلِيب","say":"حَلِيب","tr":"Milk","pic":"🥛"},{"kind":"word","day":27,"ar":"مَاء","say":"مَاء","tr":"maa' · water","pic":"💧"},{"kind":"word","day":27,"ar":"بَيْض","say":"بَيْض","tr":"bayd · eggs","pic":"🥚"},{"kind":"word","day":27,"ar":"لَذِيذ","say":"لَذِيذ","tr":"Delicious","pic":"😋"},{"kind":"word","day":27,"ar":"الطَّعَام لَذِيذ","say":"الطَّعَام لَذِيذ","tr":"at-ta-'aam la-dhiidh · the food is delicious","pic":""},{"kind":"word","day":28,"ar":"مُشْمِس","say":"مُشْمِس","tr":"Sunny","pic":"☀️"},{"kind":"word","day":28,"ar":"مُمْطِر","say":"مُمْطِر","tr":"mum-tir · rainy","pic":"🌧️"},{"kind":"word","day":28,"ar":"حَارّ","say":"حَارّ","tr":"Hot","pic":"🥵"},{"kind":"word","day":28,"ar":"بَارِد","say":"بَارِد","tr":"baa-rid · cold","pic":"🥶"},{"kind":"word","day":28,"ar":"أَشْعُرُ","say":"أَشْعُرُ","tr":"I feel","pic":"😀"},{"kind":"word","day":28,"ar":"أَشْعُرُ بِالسَّعَادَة","say":"أَشْعُرُ بِالسَّعَادَة","tr":"ash-'u-ru bis-sa-'aa-da · I feel happy","pic":"😀"},{"kind":"word","day":28,"ar":"أَشْعُرُ بِالنُّعَاس","say":"أَشْعُرُ بِالنُّعَاس","tr":"ash-'u-ru bin-nu-'aas · I feel sleepy","pic":"😴"},{"kind":"word","day":28,"ar":"أَشْعُرُ بِالنَّشَاط","say":"أَشْعُرُ بِالنَّشَاط","tr":"ash-'u-ru bin-na-shaat · I feel full of energy","pic":"💪"}];
+  var LAST_DAY=28;
+  function $(s){return document.querySelector(s);}
+  function lsGet(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+  function lsSet(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+  function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+  function pad(n){return (n<10?'0':'')+n;}
+  var now=new Date(), TODAY=now.getFullYear()+'-'+pad(now.getMonth()+1)+'-'+pad(now.getDate());
+  var dateLabel; try{dateLabel=now.toLocaleDateString(undefined,{weekday:'short',day:'numeric',month:'short'});}catch(e){dateLabel=TODAY;}
+
+  /* ---------- saved on this device ---------- */
+  var LOGK='abspeak-log-'+TODAY, log=null;
+  try{log=JSON.parse(lsGet(LOGK));}catch(e){}
+  if(!log||!Array.isArray(log.right)) log={tries:0,right:[],missed:[]};
+  function saveLog(){lsSet(LOGK,JSON.stringify(log));}
+  var gems=parseInt(lsGet('abspeak-gems'),10)||0;
+  var upto=parseInt(lsGet('abspeak-upto'),10)||1; if(upto<1||upto>LAST_DAY) upto=1;
+  var mode=lsGet('abspeak-mode')||'mix'; if(['mix','letter','word','number'].indexOf(mode)<0) mode='mix';
+
+  /* ---------- the Arabic voice ---------- */
+  var hasTTS=('speechSynthesis' in window)&&('SpeechSynthesisUtterance' in window), arVoice=null;
+  function loadVoices(){try{var vs=speechSynthesis.getVoices()||[];for(var i=0;i<vs.length;i++){if((vs[i].lang||'').toLowerCase().indexOf('ar')===0){arVoice=vs[i];break;}}}catch(e){}}
+  if(hasTTS){loadVoices();try{speechSynthesis.addEventListener('voiceschanged',loadVoices);}catch(e){}}
+  function say(t){if(!hasTTS||!t)return;try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang=arVoice?arVoice.lang:'ar-SA';if(arVoice)u.voice=arVoice;u.rate=0.8;speechSynthesis.speak(u);}catch(e){}}
+
+  /* ---------- checking what he said ---------- */
+  var BASIC={'أ':'ا','إ':'ا','آ':'ا','ٱ':'ا','ة':'ه','ى':'ي','ؤ':'و','ئ':'ي','ء':''};
+  var SOFT={'ط':'ت','ص':'س','ض':'د','ظ':'ز','ذ':'ز','ث':'س','ح':'ه','ق':'ك','ع':'ا'};
+  var ADIG='٠١٢٣٤٥٦٧٨٩';
+  function snorm(t,soft){
+    t=String(t||'').replace(/[0-9]/g,function(c){return ADIG[+c];}).replace(/[ً-ٰٟـ]/g,'');
+    var out='';
+    for(var i=0;i<t.length;i++){var c=t[i];if(BASIC.hasOwnProperty(c))c=BASIC[c];if(soft&&SOFT[c])c=SOFT[c];if(/[ء-ي٠-٩]/.test(c))out+=c;}
+    return out;
+  }
+  function lev(a,b){var m=a.length,n=b.length,d=[],i,j;for(i=0;i<=m;i++)d[i]=[i];for(j=0;j<=n;j++)d[0][j]=j;for(i=1;i<=m;i++)for(j=1;j<=n;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));return d[m][n];}
+  function noAl(t){return t.indexOf('ال')===0&&t.length>3?t.slice(2):t;}
+  /* 'yes' for a clean match; 'close' when only sounds that speech recognition often mixes up differ, or one letter is off */
+  function speechMatch(heard,accepts){
+    for(var s=0;s<2;s++){
+      var h=snorm(heard,!!s); if(!h) continue;
+      for(var i=0;i<accepts.length;i++){
+        var a=snorm(accepts[i],!!s); if(!a) continue;
+        var hit= a.length===1 ? (h===a||(h.length<=3&&h.charAt(0)===a)) : (h===a||h.indexOf(a)>=0);
+        if(hit) return s?'close':'yes';
+        if(a.length>=2&&noAl(h)===noAl(a)) return 'close';
+        if(a.length>=4&&lev(h,a)<=1) return 'close';
+      }
+    }
+    return 'no';
+  }
+  function accepts(it){return it.kind==='word'?[it.ar,it.say]:[it.name||it.say,it.say,it.ar];}
+
+  /* ---------- practice queue ---------- */
+  var queue=[], pos=0, cur=null, missedNow=false, solved=false;
+  function pool(){return ITEMS.filter(function(it){return it.day<=upto&&(mode==='mix'||it.kind===mode);});}
+  function rebuild(){
+    var p=pool();
+    queue=shuffle(p); pos=0;
+    var n={letter:0,word:0,number:0}; p.forEach(function(it){n[it.kind]++;});
+    var bits=[]; if(n.letter) bits.push(n.letter+(n.letter===1?' letter':' letters')); if(n.word) bits.push(n.word+(n.word===1?' word':' words')); if(n.number) bits.push(n.number+(n.number===1?' number':' numbers'));
+    $('#poolNote').textContent= p.length ? 'Practising '+bits.join(', ')+' from Days 1 to '+upto+'.' : 'Nothing of this kind up to Day '+upto+' yet. Choose All, or a later day.';
+    show();
+  }
+  var KIND={letter:'Say this letter',word:'Say this word',number:'Say this number'};
+  function show(){
+    cur=queue.length?queue[pos%queue.length]:null; missedNow=false; solved=false;
+    $('#msg').textContent=''; $('#msg').className='msg'; $('#heard').textContent='';
+    if(!cur){$('#kind').textContent='Nothing to practise';$('#big').textContent='';$('#sub').textContent='';$('#tr').textContent='';$('#pic').textContent='';$('#count').textContent='';return;}
+    $('#kind').textContent=KIND[cur.kind];
+    $('#count').textContent=(pos%queue.length+1)+' of '+queue.length;
+    $('#pic').textContent=cur.pic||''; $('#pic').hidden=!cur.pic;
+    var b=$('#big'); b.textContent=cur.ar; b.className='bigar k-'+cur.kind;
+    $('#sub').textContent=cur.kind==='word'?'':(cur.name||''); $('#sub').hidden=cur.kind==='word'||!cur.name;
+    $('#tr').textContent=cur.tr||'';
+  }
+  function next(){
+    if(cur&&missedNow&&!solved&&queue.length>3){queue.splice(pos%queue.length+3,0,cur);}
+    pos++; if(queue.length&&pos%queue.length===0){queue=shuffle(queue);pos=0;}
+    show();
+  }
+
+  /* ---------- results ---------- */
+  function paintHud(bump){
+    $('#gems').textContent=gems; $('#todayRight').textContent=log.right.length;
+    if(bump){var c=$('#gemChip');c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump');}
+    paintReport();
+  }
+  function pass(close){
+    if(!cur||solved) return; solved=true;
+    log.tries++;
+    var first=log.right.indexOf(cur.ar)<0;
+    if(first){log.right.push(cur.ar);gems++;lsSet('abspeak-gems',String(gems));}
+    var mi=log.missed.indexOf(cur.ar); if(mi>=0) log.missed.splice(mi,1);
+    saveLog(); paintHud(first);
+    var m=$('#msg'); m.className='msg ok'; m.textContent=(close?'Very close, well done!':'Yes! Great speaking!')+(first?' +1 gem':'');
+    var it=cur; setTimeout(function(){if(cur===it) next();},1600);
+  }
+  function miss(){
+    if(!cur) return; log.tries++; missedNow=true;
+    if(log.missed.indexOf(cur.ar)<0&&log.right.indexOf(cur.ar)<0) log.missed.push(cur.ar);
+    saveLog(); paintReport();
+  }
+  function paintReport(){
+    var lines=['Alif Baa Speak, '+dateLabel+' (up to Day '+upto+'):'];
+    if(!log.tries) lines.push('No speaking practice yet today.');
+    else{
+      lines.push('Said right: '+log.right.length+(log.right.length?' ('+log.right.slice(0,15).join('، ')+(log.right.length>15?' …':'')+')':'')+'.');
+      if(log.missed.length) lines.push('Still to practise: '+log.missed.slice(0,15).join('، ')+(log.missed.length>15?' …':'')+'.');
+      lines.push('Tries: '+log.tries+'. Gems so far: '+gems+'.');
+    }
+    $('#repText').textContent=lines.join('\n');
+  }
+
+  /* ---------- listening ---------- */
+  var SR=window.SpeechRecognition||window.webkitSpeechRecognition, rec=null, listening=false;
+  var secure=window.isSecureContext!==false&&location.protocol!=='file:';
+  function setListening(on){
+    listening=on; var b=$('#mic'); b.classList.toggle('listening',on);
+    $('#micLabel').textContent=on?'Listening…':'Say it';
+  }
+  function judgeMode(why){
+    $('#mic').hidden=true; $('#yes').hidden=false; $('#no').hidden=false;
+    var n=$('#micNote'); n.hidden=false; n.textContent=why;
+  }
+  var ERR={
+    'not-allowed':'The microphone is blocked for this page. Tap the lock or info icon next to the web address, allow Microphone, then tap Say it again.',
+    'service-not-allowed':'The microphone is blocked for this page. Tap the lock or info icon next to the web address, allow Microphone, then tap Say it again.',
+    'no-speech':'I did not hear anything. Tap Say it and speak a bit louder.',
+    'audio-capture':'No microphone was found on this device.',
+    'network':'Listening needs the internet. Check the Wi-Fi, then try again.',
+    'language-not-supported':'This browser cannot listen in Arabic. Open the page in Chrome.'
+  };
+  function listen(){
+    if(!cur) return;
+    if(listening){try{rec.stop();}catch(e){}return;}
+    var it=cur, got=false, errShown=false;
+    try{
+      rec=new SR(); rec.lang='ar-SA'; rec.interimResults=false; rec.maxAlternatives=5; rec.continuous=false;
+    }catch(e){judgeMode('This browser cannot listen. He says it out loud and you tap He said it right or Not yet. For the automatic check, open the page in Chrome.');return;}
+    rec.onresult=function(e){
+      got=true; if(cur!==it) return;
+      var alts=[], r=e.results&&e.results[0]; if(r){for(var i=0;i<r.length;i++) alts.push(r[i].transcript);}
+      var best='no', shown=alts[0];
+      for(var k=0;k<alts.length;k++){var m=speechMatch(alts[k],accepts(it));if(m==='yes'){best='yes';shown=alts[k];break;}if(m==='close'&&best==='no'){best='close';shown=alts[k];}}
+      if(shown){var h=$('#heard');h.textContent='I heard: ';var sp=document.createElement('span');sp.lang='ar';sp.textContent=shown;h.appendChild(sp);}
+      if(best!=='no') pass(best==='close');
+      else{miss();var m2=$('#msg');m2.className='msg';m2.textContent='Not quite. Tap Hear it, listen, then try again.';}
+    };
+    rec.onerror=function(e){
+      errShown=true; var m=$('#msg'); m.className='msg';
+      m.textContent=ERR[e.error]||'The microphone did not work just now. Tap Say it to try again.';
+      if(e.error==='language-not-supported') judgeMode('This browser cannot listen in Arabic, so you check instead. For the automatic check, open the page in Chrome.');
+    };
+    rec.onend=function(){setListening(false);if(!got&&!errShown&&cur===it){$('#msg').className='msg';$('#msg').textContent=ERR['no-speech'];}};
+    try{rec.start();setListening(true);$('#msg').className='msg';$('#msg').textContent='Listening… say it now.';$('#heard').textContent='';}
+    catch(e){setListening(false);$('#msg').textContent='The microphone did not start. Tap Say it again.';}
+  }
+
+  /* ---------- controls ---------- */
+  var sel=$('#upto');
+  for(var d=1;d<=LAST_DAY;d++){var o=document.createElement('option');o.value=d;o.textContent='Day '+d;sel.appendChild(o);}
+  sel.value=String(upto);
+  sel.addEventListener('change',function(){upto=+sel.value;lsSet('abspeak-upto',String(upto));rebuild();paintReport();});
+  Array.prototype.forEach.call(document.querySelectorAll('.seg button'),function(b){
+    b.setAttribute('aria-pressed',String(b.getAttribute('data-mode')===mode));
+    b.addEventListener('click',function(){
+      mode=b.getAttribute('data-mode'); lsSet('abspeak-mode',mode);
+      Array.prototype.forEach.call(document.querySelectorAll('.seg button'),function(x){x.setAttribute('aria-pressed',String(x===b));});
+      rebuild();
+    });
+  });
+  $('#hear').addEventListener('click',function(){if(cur) say(cur.say);});
+  $('#next').addEventListener('click',function(){if(listening){try{rec.stop();}catch(e){}}next();});
+  $('#mic').addEventListener('click',listen);
+  $('#yes').addEventListener('click',function(){pass(false);});
+  $('#no').addEventListener('click',function(){miss();$('#msg').className='msg';$('#msg').textContent='Tap Hear it, listen carefully, and try once more.';});
+  $('#copy').addEventListener('click',function(){
+    var t=$('#repText'), note=$('#copyNote');
+    function selectIt(){try{var r=document.createRange();r.selectNodeContents(t);var s=getSelection();s.removeAllRanges();s.addRange(r);}catch(e){}note.textContent='Text selected. Copy it and send it to Dad.';}
+    try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t.textContent).then(function(){note.textContent='Copied. Paste it into WhatsApp for Dad.';},selectIt);}else selectIt();}catch(e){selectIt();}
+  });
+
+  if(!SR) judgeMode('This browser cannot listen. He says it out loud and you tap He said it right or Not yet. For the automatic check, open the page in Chrome.');
+  else if(!secure) judgeMode('The microphone only works when this page is opened from its web address (https://…), not as a saved file. Until then, he says it out loud and you tap the buttons.');
+  if(!hasTTS){var n=$('#micNote');n.hidden=false;n.textContent=(n.textContent?n.textContent+' ':'')+'This browser cannot play the Arabic voice, so read the words out for him.';}
+  rebuild(); paintHud(false);
+})();
+</script>
+</body>
+</html>
